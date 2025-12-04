@@ -5,14 +5,13 @@
     <title>{% block title %}MERCY.dev{% endblock %}</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
-
-
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
     <style>
-        .fade-in {
-            animation: fadeIn 1.2s ease-in-out;
-        }
+        /* hide Alpine elements until it's ready */
+        [x-cloak] { display: none !important; }
+
+        .fade-in { animation: fadeIn 1.2s ease-in-out; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(-20px); }
             to { opacity: 1; transform: translateY(0); }
@@ -22,59 +21,37 @@
 
 <body class="bg-gray-100 text-gray-800">
 
-<nav 
-    class="backdrop-blur-xl bg-blue-600/90 shadow-lg sticky top-0 z-50"
-    x-data="{ open:false }"
->
-
-    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
-
-       
-        <a href="{% url 'home' %}" 
-           class="text-3xl font-extrabold text-white tracking-wide drop-shadow-lg">
-            MERCY<span class="text-yellow-300">.dev</span>
-        </a>
-
-      
-        <div class="hidden md:flex space-x-8 text-white font-medium">
-            <a href="{% url 'home' %}" class="hover:text-yellow-300 transition">Home</a>
-            <a href="{% url 'projects' %}" class="hover:text-yellow-300 transition">Projects</a>
-            <a href="{% url 'faq' %}" class="hover:text-yellow-300 transition">FAQ</a>
-            <a href="{% url 'about' %}" class="hover:text-yellow-300 transition">About</a>
-
-            <a href="{% url 'contact' %}" 
-               class="px-4 py-2 bg-yellow-400 text-blue-900 rounded-full hover:bg-yellow-500 shadow-md transition">
-               Contact
+<nav class="sticky top-0 z-50" x-data="{ open:false }">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 py-4">
+        <div class="bg-blue-600/90 backdrop-blur-xl shadow-lg rounded-2xl px-4 py-3 flex items-center justify-between">
+            <a href="{% url 'home' %}" class="text-3xl font-extrabold text-white tracking-wide drop-shadow-lg">
+                MERCY<span class="text-yellow-300">.dev</span>
             </a>
+
+            <div class="hidden md:flex space-x-8 text-white font-medium">
+                <a href="{% url 'home' %}" class="hover:text-yellow-300 transition">Home</a>
+                <a href="{% url 'projects' %}" class="hover:text-yellow-300 transition">Projects</a>
+                <a href="{% url 'faq' %}" class="hover:text-yellow-300 transition">FAQ</a>
+                <a href="{% url 'about' %}" class="hover:text-yellow-300 transition">About</a>
+                <a href="{% url 'contact' %}" class="px-4 py-2 bg-yellow-400 text-blue-900 rounded-full hover:bg-yellow-500 shadow-md transition">Contact</a>
+            </div>
+
+            <button @click="open = !open" :aria-expanded="open" aria-controls="mobile-menu" aria-label="Toggle menu" class="md:hidden text-white text-3xl focus:outline-none">
+                <span x-show="!open" x-cloak>☰</span>
+                <span x-show="open" x-cloak>✖</span>
+            </button>
         </div>
 
-      
-        <button 
-            @click="open = !open" 
-            class="md:hidden text-white text-3xl focus:outline-none"
-        >
-            <span x-show="!open">☰</span>
-            <span x-show="open">✖</span>
-        </button>
-
+        <div id="mobile-menu" class="mt-3" x-show="open" x-cloak x-transition>
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden">
+                <a href="{% url 'home' %}" class="block px-6 py-3 text-gray-700 hover:bg-blue-100">Home</a>
+                <a href="{% url 'projects' %}" class="block px-6 py-3 text-gray-700 hover:bg-blue-100">Projects</a>
+                <a href="{% url 'faq' %}" class="block px-6 py-3 text-gray-700 hover:bg-blue-100">FAQ</a>
+                <a href="{% url 'about' %}" class="block px-6 py-3 text-gray-700 hover:bg-blue-100">About</a>
+                <a href="{% url 'contact' %}" class="block px-6 py-3 bg-yellow-400 text-blue-900 font-semibold hover:bg-yellow-500">Contact</a>
+            </div>
+        </div>
     </div>
-
-   
-    <div 
-        x-show="open"
-        x-transition
-        class="md:hidden bg-white rounded-b-2xl shadow-lg overflow-hidden"
-    >
-        <a href="{% url 'home' %}" class="block px-6 py-3 text-gray-700 hover:bg-blue-100">Home</a>
-        <a href="{% url 'projects' %}" class="block px-6 py-3 text-gray-700 hover:bg-blue-100">Projects</a>
-        <a href="{% url 'faq' %}" class="block px-6 py-3 text-gray-700 hover:bg-blue-100">FAQ</a>
-        <a href="{% url 'about' %}" class="block px-6 py-3 text-gray-700 hover:bg-blue-100">About</a>
-        <a href="{% url 'contact' %}" 
-           class="block px-6 py-3 bg-yellow-400 text-blue-900 font-semibold hover:bg-yellow-500">
-           Contact
-        </a>
-    </div>
-
 </nav>
 
 <!-- CONTENT -->
@@ -84,12 +61,8 @@
 
 <!-- FOOTER -->
 <footer class="bg-gray-900 text-gray-300 py-12 mt-20">
-
     <div class="max-w-7xl mx-auto px-6 text-center space-y-6">
-
-        <h3 class="text-3xl font-bold text-white tracking-wide">
-            MERCY<span class="text-blue-400">.dev</span>
-        </h3>
+        <h3 class="text-3xl font-bold text-white tracking-wide">MERCY<span class="text-blue-400">.dev</span></h3>
 
         <div class="flex justify-center gap-8 text-lg">
             <a href="{% url 'home' %}" class="hover:text-white transition">Home</a>
@@ -99,10 +72,7 @@
             <a href="{% url 'contact' %}" class="hover:text-white transition">Contact</a>
         </div>
 
-        <p class="text-sm opacity-70">
-            © {{ now|date:"Y" }} MERCY.dev — All Rights Reserved.
-        </p>
-
+        <p class="text-sm opacity-70">© {{ now|date:"Y" }} MERCY.dev — All Rights Reserved.</p>
     </div>
 </footer>
 
